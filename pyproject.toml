@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bolt11-check"
+version = "0.1.0"
+description = "Offline BOLT 11 Lightning invoice decoder and validator with secp256k1 signature recovery."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+keywords = ["bolt11", "lightning", "bitcoin", "bech32", "secp256k1", "validator", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+bolt11-check = "bolt11_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/bolt11-check"
+Repository = "https://github.com/bde-labs/bolt11-check"
+Issues = "https://github.com/bde-labs/bolt11-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["bolt11_check*"]
