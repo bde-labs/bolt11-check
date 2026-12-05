@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B -m bolt11_check samples/vectors.json > /dev/null
+python3 -B -m bolt11_check --json samples/vectors.json > /dev/null
+status=0
+python3 -B -m bolt11_check samples/fail.json > /dev/null || status=$?
+[ "$status" -eq 1 ]
